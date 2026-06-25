@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepak Kumar Patro — Computing &amp; Data Science</title>
+<meta name="description" content="Portfolio of Deepak Kumar Patro — Computing and Data Science undergraduate at Sai University, ML Research Intern at IIT Bhubaneswar.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root{
+  --paper:#F7F7F4;
+  --paper-raised:#FFFFFF;
+  --ink:#15181C;
+  --ink-soft:#5B6168;
+  --line:#E2E1DC;
+  --accent:#0F6F62;
+  --accent-tint:#E5F1EE;
+  --maxw:760px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:'Newsreader',serif; margin:0; letter-spacing:-0.01em; font-weight:600;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+a{color:inherit;}
+ul{margin:0;}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+
+/* ---------- nav ---------- */
+header.nav{
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  background:rgba(247,247,244,0.86); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{max-width:var(--maxw); margin:0 auto; padding:16px 24px; display:flex; justify-content:space-between; align-items:center;}
+.wordmark{font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:13px; letter-spacing:0.05em; text-transform:uppercase;}
+.navlinks{display:flex; gap:22px; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.03em; text-transform:uppercase;}
+.navlinks a{text-decoration:none; color:var(--ink-soft); transition:color .2s;}
+.navlinks a:hover{color:var(--accent);}
+@media (max-width:560px){ .navlinks{gap:13px;} .navlinks a{font-size:10.5px;} }
+
+/* ---------- sections base ---------- */
+section{padding:72px 0; border-bottom:1px solid var(--line); scroll-margin-top:88px;}
+section:last-of-type{border-bottom:none;}
+.section-head{margin-bottom:40px;}
+.section-eyebrow{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); display:block;}
+.section-head h2{font-size:clamp(23px,3vw,29px); margin-top:8px;}
+
+/* ---------- hero ---------- */
+.hero{padding:158px 0 92px; position:relative; overflow:hidden; border-bottom:1px solid var(--line);}
+.hero-figure{position:absolute; top:-10px; right:-50px; width:380px; z-index:0; opacity:0.6; pointer-events:none;}
+.hero-scatter circle{fill:var(--accent);}
+.hero-scatter line{stroke:var(--accent); stroke-width:1;}
+.fig-caption{display:block; text-align:right; font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink-soft); margin-top:2px; padding-right:18px; opacity:0.75;}
+.hero-content{position:relative; z-index:1;}
+.eyebrow{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.08em; color:var(--accent); text-transform:uppercase; margin-bottom:18px; display:block;}
+.hero h1{font-size:clamp(36px,6vw,56px); line-height:1.08;}
+.hero .role{font-size:clamp(15px,2vw,17.5px); color:var(--ink-soft); margin-top:16px; max-width:540px;}
+.role em{font-family:'Newsreader',serif; font-style:italic; color:var(--ink);}
+.tagrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:28px;}
+.tag{font-family:'IBM Plex Mono',monospace; font-size:12px; padding:6px 12px; border:1px solid var(--line); border-radius:100px; color:var(--ink-soft); background:var(--paper-raised);}
+.cta-row{margin-top:34px; display:flex; gap:14px; flex-wrap:wrap;}
+.btn{font-family:'IBM Plex Mono',monospace; font-size:13px; padding:11px 20px; border-radius:6px; text-decoration:none; display:inline-block; transition:transform .15s, background .2s, border-color .2s, color .2s;}
+.btn-primary{background:var(--ink); color:var(--paper);}
+.btn-primary:hover{background:var(--accent);}
+.btn-ghost{border:1px solid var(--line); color:var(--ink);}
+.btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+
+@media (max-width:680px){ .hero-figure{width:230px; top:0; right:-60px; opacity:0.35;} }
+@media (max-width:480px){ .hero-figure{display:none;} }
+
+/* ---------- about ---------- */
+.about p{max-width:600px; color:var(--ink); margin:0 0 16px;}
+.about p:last-child{margin-bottom:0;}
+
+/* ---------- experience ledger ---------- */
+.entry{display:grid; grid-template-columns:150px 1fr; gap:24px; padding:28px 0; border-top:1px solid var(--line);}
+.entry:first-of-type{border-top:none; padding-top:0;}
+.entry-meta{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--ink-soft); line-height:1.8;}
+.entry-meta span{display:block;}
+.tag-pill{display:inline-block; margin-top:6px; font-size:9.5px; padding:2px 8px; border:1px solid var(--line); border-radius:100px; text-transform:uppercase; letter-spacing:0.04em;}
+.entry-body h3{font-size:18px; font-weight:600;}
+.entry-org{color:var(--accent); font-size:14px; font-weight:500; margin-top:3px; font-family:'Inter',sans-serif;}
+.entry-body ul{margin:14px 0 0; padding-left:18px; color:var(--ink-soft); font-size:14.5px;}
+.entry-body li{margin-bottom:6px;}
+.entry-note{font-size:14px; color:var(--ink-soft); margin:14px 0 0; border-left:2px solid var(--accent-tint); padding-left:14px; font-style:italic; font-family:'Newsreader',serif;}
+
+.subroles{margin-top:18px; padding-left:20px; border-left:1px solid var(--line);}
+.subrole{margin-bottom:18px;}
+.subrole:last-child{margin-bottom:0;}
+.subrole-meta{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft);}
+.subrole h4{font-family:'Inter',sans-serif; font-size:15px; font-weight:600; margin-top:4px;}
+
+@media (max-width:600px){
+  .entry{grid-template-columns:1fr; gap:10px;}
+}
+
+/* ---------- education ---------- */
+.edu-entry{padding:24px 0; border-top:1px solid var(--line);}
+.edu-entry:first-of-type{border-top:none; padding-top:0;}
+.edu-entry h3{font-size:19px;}
+.edu-meta{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft); margin-top:5px;}
+.edu-detail{font-size:14.5px; color:var(--ink-soft); margin-top:10px;}
+.edu-detail strong{color:var(--ink); font-weight:600;}
+
+/* ---------- skills ---------- */
+.skill-group{margin-bottom:24px;}
+.skill-group:last-child{margin-bottom:0;}
+.skill-label{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); margin-bottom:10px; display:block;}
+.skill-tags{display:flex; flex-wrap:wrap; gap:8px;}
+.skill-tags span{font-size:13.5px; padding:6px 12px; background:var(--paper-raised); border:1px solid var(--line); border-radius:6px; color:var(--ink);}
+
+/* ---------- contact ---------- */
+.contact h2{font-size:clamp(25px,4vw,32px); margin-top:8px;}
+.contact p{color:var(--ink-soft); max-width:500px; margin-top:14px;}
+
+footer{padding:32px 0 60px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;}
+
+/* ---------- reveal / motion ---------- */
+.reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+.reveal.is-visible{opacity:1; transform:translateY(0);}
+.scatter-dot{animation:drift 7s ease-in-out infinite;}
+@keyframes drift{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1; transform:none; transition:none;}
+  html{scroll-behavior:auto;}
+  .scatter-dot{animation:none;}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="wordmark">D.K. Patro</div>
+    <nav class="navlinks" aria-label="Section navigation">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-figure" aria-hidden="true">
+      <svg class="hero-scatter" viewBox="0 0 380 320" xmlns="http://www.w3.org/2000/svg">
+        <line x1="40" y1="50" x2="110" y2="25" style="opacity:.3"/>
+        <line x1="110" y1="25" x2="190" y2="70" style="opacity:.3"/>
+        <line x1="190" y1="70" x2="260" y2="30" style="opacity:.25"/>
+        <line x1="260" y1="30" x2="330" y2="80" style="opacity:.3"/>
+        <line x1="40" y1="50" x2="60" y2="140" style="opacity:.25"/>
+        <line x1="60" y1="140" x2="140" y2="160" style="opacity:.3"/>
+        <line x1="140" y1="160" x2="220" y2="130" style="opacity:.25"/>
+        <line x1="220" y1="130" x2="300" y2="175" style="opacity:.3"/>
+        <line x1="190" y1="70" x2="140" y2="160" style="opacity:.2"/>
+        <line x1="60" y1="140" x2="50" y2="220" style="opacity:.25"/>
+        <line x1="50" y1="220" x2="150" y2="250" style="opacity:.3"/>
+        <line x1="150" y1="250" x2="250" y2="230" style="opacity:.25"/>
+        <line x1="250" y1="230" x2="320" y2="260" style="opacity:.3"/>
+        <line x1="150" y1="250" x2="90" y2="280" style="opacity:.25"/>
+
+        <circle class="scatter-dot" cx="40" cy="50" r="4" style="opacity:.8; animation-delay:-1.2s"/>
+        <circle class="scatter-dot" cx="110" cy="25" r="3" style="opacity:.6; animation-delay:-3.1s"/>
+        <circle class="scatter-dot" cx="190" cy="70" r="5" style="opacity:.85; animation-delay:-0.4s"/>
+        <circle class="scatter-dot" cx="260" cy="30" r="3" style="opacity:.55; animation-delay:-2.6s"/>
+        <circle class="scatter-dot" cx="330" cy="80" r="4" style="opacity:.7; animation-delay:-4.2s"/>
+        <circle class="scatter-dot" cx="60" cy="140" r="3" style="opacity:.6; animation-delay:-1.8s"/>
+        <circle class="scatter-dot" cx="140" cy="160" r="5" style="opacity:.85; animation-delay:-3.6s"/>
+        <circle class="scatter-dot" cx="220" cy="130" r="3" style="opacity:.55; animation-delay:-0.9s"/>
+        <circle class="scatter-dot" cx="300" cy="175" r="4" style="opacity:.7; animation-delay:-2.1s"/>
+        <circle class="scatter-dot" cx="50" cy="220" r="3" style="opacity:.6; animation-delay:-5.0s"/>
+        <circle class="scatter-dot" cx="150" cy="250" r="4" style="opacity:.75; animation-delay:-1.5s"/>
+        <circle class="scatter-dot" cx="250" cy="230" r="3" style="opacity:.55; animation-delay:-3.9s"/>
+        <circle class="scatter-dot" cx="320" cy="260" r="4" style="opacity:.7; animation-delay:-0.2s"/>
+        <circle class="scatter-dot" cx="90" cy="280" r="3" style="opacity:.6; animation-delay:-2.9s"/>
+      </svg>
+      <span class="fig-caption">fig. 1 — point cloud, RViz</span>
+    </div>
+
+    <div class="hero-content">
+      <span class="eyebrow">Computing &amp; Data Science — Sai University</span>
+      <h1>Deepak Kumar Patro</h1>
+      <p class="role">I turn <em>"what if"</em> into working software — currently an ML Research Intern at IIT Bhubaneswar, working with LiDAR and SLAM, and most days, still just chasing the next idea worth building.</p>
+      <div class="tagrow">
+        <span class="tag">Python</span>
+        <span class="tag">Machine Learning</span>
+        <span class="tag">RAG</span>
+        <span class="tag">LangChain</span>
+        <span class="tag">LiDAR / SLAM</span>
+        <span class="tag">Full-Stack</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/deepakkp1/" target="_blank" rel="noopener">View LinkedIn</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="reveal">
+    <div class="section-head">
+      <span class="section-eyebrow">About</span>
+      <h2>Building toward a 360° engineer</h2>
+    </div>
+    <div class="about">
+      <p>I'm a Computer Science undergraduate who likes turning "what if" into something that ships. Across internships I've worked through data analytics, machine learning, generative AI, and full-stack development — in Python, C++, and the MERN stack — and I'm currently looking for a software engineering internship in India to go deeper into full-stack web development.</p>
+      <p>Outside of code, two years on my university's Student Government — most recently as Treasurer — sharpened my leadership, project management, and decision-making. I think those matter just as much in tech as writing a clean function. Most days, I still set aside time for Python and C++, and I've been working through papers on large language models, diffusion models, and reinforcement learning.</p>
+      <p>Starting a YouTube vlog pushed me from introvert to confident communicator; guitar and basketball keep me disciplined. I'm building toward my own path — shipping products for startups in India — and I'm always up for talking through new ideas, projects, or research collaborations.</p>
+    </div>
+  </section>
+
+  <section id="experience" class="reveal">
+    <div class="section-head">
+      <span class="section-eyebrow">Experience</span>
+      <h2>Where the work has happened</h2>
+    </div>
+
+    <div class="entry">
+      <div class="entry-meta">
+        <span>Jun 2026 — Present</span>
+        <span>Jatani, Odisha, India</span>
+        <span class="tag-pill">On-site</span>
+      </div>
+      <div class="entry-body">
+        <h3>ML Research Intern</h3>
+        <div class="entry-org">IIT Bhubaneswar</div>
+        <ul>
+          <li>Working with LiDAR technology and SLAM robotics, collecting raw sensor data in the field.</li>
+          <li>Visualizing point-cloud and trajectory data using RViz.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-meta">
+        <span>Oct 2025 — Present</span>
+        <span>9 mos</span>
+      </div>
+      <div class="entry-body">
+        <h3>Core Member</h3>
+        <div class="entry-org">Turingites</div>
+        <ul>
+          <li>Help plan and run workshops, coding sessions, and community events on DSA, data analytics, and full-stack development.</li>
+        </ul>
+        <p class="entry-note">"Turingites is more than a tech society — it's a space where we grow as learners, teammates, and friends who inspire each other to keep building and experimenting."</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-meta">
+        <span>Nov 2024 — Apr 2026</span>
+        <span>Chennai, India</span>
+        <span class="tag-pill">On-site</span>
+      </div>
+      <div class="entry-body">
+        <h3>Sai University</h3>
+        <div class="entry-org">Student Government</div>
+        <div class="subroles">
+          <div class="subrole">
+            <span class="subrole-meta">Nov 2025 — Apr 2026</span>
+            <h4>Acting Vice President</h4>
+          </div>
+          <div class="subrole">
+            <span class="subrole-meta">Aug 2025 — Dec 2025</span>
+            <h4>Student Representative, Applied Statistics</h4>
+          </div>
+          <div class="subrole">
+            <span class="subrole-meta">Nov 2024 — Nov 2025</span>
+            <h4>Treasurer</h4>
+            <ul>
+              <li>Managed budgets for major university events, balancing spend against impact.</li>
+              <li>Designed and launched the Student Government's first official website.</li>
+              <li>Negotiated with 7 vendors to improve event quality while cutting costs.</li>
+              <li>Partnered with student clubs on shared event materials and cross-club collaboration.</li>
+              <li>Led cultural events that brought the campus community together.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-meta">
+        <span>Dec 2025 — Jan 2026</span>
+        <span>Bengaluru, India</span>
+        <span class="tag-pill">Remote</span>
+      </div>
+      <div class="entry-body">
+        <h3>Founder's Office Intern</h3>
+        <div class="entry-org">Signeasy</div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-meta">
+        <span>Jun 2025 — Jul 2025</span>
+        <span>Chennai, India</span>
+        <span class="tag-pill">On-site</span>
+      </div>
+      <div class="entry-body">
+        <h3>Data Science &amp; Machine Learning Intern</h3>
+        <div class="entry-org">4i Apps Solutions</div>
+        <ul>
+          <li>Built two end-to-end AI projects: a music recommender using facial emotion detection and the Spotify API, and an LLM-based engine for e-commerce feedback analysis (LangChain, Spark, Power BI).</li>
+          <li>Applied deep learning, NLP, computer vision, and generative AI to real-world use cases.</li>
+          <li>Worked with full-stack teams, explored Microsoft Fabric, and went deeper into prompt engineering and LLMs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-meta">
+        <span>Jul 2024</span>
+        <span>Bengaluru, India</span>
+        <span class="tag-pill">On-site</span>
+      </div>
+      <div class="entry-body">
+        <h3>Data Analyst Intern</h3>
+        <div class="entry-org">Signeasy</div>
+        <ul>
+          <li>Cleaned and validated datasets in Python, then ran EDA and built visualizations in Excel and Power BI.</li>
+          <li>Built dashboards and reports to surface trends for stakeholders.</li>
+          <li>Used SQL, Power BI, and Excel to work through real data problems with the team.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="reveal">
+    <div class="section-head">
+      <span class="section-eyebrow">Education</span>
+      <h2>Built on a Computing &amp; Data Science core</h2>
+    </div>
+
+    <div class="edu-entry">
+      <h3>Sai University</h3>
+      <div class="edu-meta">BTech, Computing &amp; Data Science · Aug 2023 — Jul 2027</div>
+      <div class="edu-detail"><strong>GPA:</strong> 8.0</div>
+      <div class="edu-detail"><strong>Coursework:</strong> C Programming, Data Structures &amp; Algorithms, OOP, Computer Organization &amp; Architecture, Database Management, Linear Algebra, Probability &amp; Statistics</div>
+      <div class="edu-detail"><strong>Outside class:</strong> Treasurer of Student Government, active member of Turingites, basketball &amp; table tennis, singing &amp; guitar at open mics</div>
+    </div>
+
+    <div class="edu-entry">
+      <h3>HLC International</h3>
+      <div class="edu-meta">High School Diploma, IGCSE &amp; A-Levels · 2018 — 2023</div>
+      <div class="edu-detail"><strong>Grade:</strong> Overall A — Physics, Chemistry, Maths, Computer Science</div>
+      <div class="edu-detail"><strong>Outside class:</strong> Class Representative (Grade 12), basketball, the Militvaa startup program, debate committee leadership, stage performances, the Octopus fundraising initiative</div>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="section-head">
+      <span class="section-eyebrow">Skills</span>
+      <h2>The toolkit so far</h2>
+    </div>
+
+    <div class="skill-group">
+      <span class="skill-label">Languages</span>
+      <div class="skill-tags"><span>Python</span><span>C++</span><span>C</span><span>R</span></div>
+    </div>
+    <div class="skill-group">
+      <span class="skill-label">ML &amp; AI</span>
+      <div class="skill-tags"><span>Machine Learning</span><span>Deep Learning</span><span>NLP</span><span>Computer Vision</span><span>Generative AI</span><span>RAG</span><span>LangChain</span><span>OpenAI API</span></div>
+    </div>
+    <div class="skill-group">
+      <span class="skill-label">Data &amp; Tools</span>
+      <div class="skill-tags"><span>SQL</span><span>Power BI</span><span>Microsoft Excel</span><span>Microsoft Fabric</span></div>
+    </div>
+    <div class="skill-group">
+      <span class="skill-label">Web &amp; Robotics</span>
+      <div class="skill-tags"><span>MERN Stack</span><span>Full-Stack Development</span><span>LiDAR</span><span>SLAM</span><span>RViz</span></div>
+    </div>
+    <div class="skill-group">
+      <span class="skill-label">Leadership</span>
+      <div class="skill-tags"><span>Event Management</span><span>Leadership</span><span>Project Management</span><span>Technical Writing</span></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact reveal">
+    <span class="section-eyebrow">Get in touch</span>
+    <h2>Open to Software Engineering internships across India.</h2>
+    <p>Particularly interested in full-stack web development — happy to talk through ideas, projects, or research collaborations too.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/deepakkp1/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Deepak Kumar Patro</span>
+  <span>Chennai, Tamil Nadu, India</span>
+</footer>
+
+<script>
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+</script>
+</body>
+</html>
